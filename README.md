@@ -31,7 +31,7 @@ Worker `rubyist-bulkload-selfhost`（yancya アカウント）に `docs/` がア
 
 ## 方針
 
-取りまとめはしない。申し込み・人数集計・一括予約はせず、`<section id="join">` で「申し込み不要、同じ便を各自予約」と案内する。
+取りまとめはしない。申し込み・人数集計・一括予約はせず、`<section id="join">` で「申し込み不要、同じ便を各自予約」と案内し、目印として X のハッシュタグ `#rubyist_bulkload_selfhost` を案内する。
 個人情報を集めるフォームや送信機能はこのサイトに置かない。
 
 DNS の記録は [yancya/domains](https://github.com/yancya/domains) の `yancya.dev.md` を参照。

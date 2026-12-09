@@ -95,6 +95,7 @@ h2 {
 
 .links { padding-left: 1.2em; }
 a { color: var(--sea); }
+.hashtag { font-weight: 700; overflow-wrap: anywhere; }
 
 footer { color: var(--muted); font-size: .85rem; padding-top: 16px; padding-bottom: 48px; border-top: 1px solid var(--line); }
 
