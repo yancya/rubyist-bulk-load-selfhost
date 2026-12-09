@@ -1,0 +1,15 @@
+// 告知サイト（docs/ をそのまま静的配信）。デプロイ: npx wrangler deploy
+{
+  "$schema": "https://unpkg.com/wrangler@4.107.0/config-schema.json",
+  "name": "rubyist-bulkload-selfhost",
+  "account_id": "222b25f5ed035176f2468ddefcdb895d",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./docs",
+    "not_found_handling": "none"
+  },
+  "routes": [
+    { "pattern": "rubyist-bulkload-selfhost.yancya.dev", "custom_domain": true }
+  ],
+  "workers_dev": false
+}
