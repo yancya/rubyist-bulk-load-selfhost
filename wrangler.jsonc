@@ -1,12 +1,15 @@
-// 告知サイト（docs/ をそのまま静的配信）。デプロイ: npx wrangler deploy
+// 告知サイト。docs/ を静的配信し、/ だけ src/index.js が言語別ページへ振り分ける。デプロイ: npx wrangler deploy
 {
   "$schema": "https://unpkg.com/wrangler@4.107.0/config-schema.json",
   "name": "rubyist-bulk-load-selfhost",
   "account_id": "222b25f5ed035176f2468ddefcdb895d",
+  "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./docs",
-    "not_found_handling": "none"
+    "binding": "ASSETS",
+    "not_found_handling": "none",
+    "run_worker_first": ["/", "/index.html"]
   },
   "routes": [
     { "pattern": "rubyist-bulk-load-selfhost.yancya.dev", "custom_domain": true }

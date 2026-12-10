@@ -7,17 +7,28 @@ https://rubyist-bulk-load-selfhost.yancya.dev のソースコード。
 ## 構成
 
 - `docs/` … 配信される静的ファイル一式
-  - `index.html` … 告知ページ本文
+  - `ja/index.html` / `en/index.html` … 告知ページ本文（日本語／英語）。内容を変えるときは両方そろえる
   - `main.css` … スタイル（ライト／ダークモード対応）
-- `wrangler.jsonc` … Cloudflare Workers（静的アセットのみ）の設定。custom domain `rubyist-bulk-load-selfhost.yancya.dev`
+  - `lang-switch.js` … 言語切り替えリンクを押したとき Cookie `lang` に覚えさせる
+- `src/index.js` … `/`（と `/index.html`）へのアクセスだけを受ける Worker。クエリ文字列は引き継ぐ。Cookie `lang` → `Accept-Language` の順で言語を決めて `/ja/` か `/en/` へ 302 する（`Accept-Language` が無ければ日本語、対応言語が無ければ英語）
+- `test/` … `src/index.js` のテスト（`node --test`）
+- `wrangler.jsonc` … Cloudflare Workers の設定。custom domain `rubyist-bulk-load-selfhost.yancya.dev`、`run_worker_first: ["/", "/index.html"]` で入口だけ Worker に通す
 
-構成は [yancya/penlight](https://github.com/yancya/penlight)（penlight.yancya.dev）に合わせている。package.json は置かず、wrangler は npx で呼ぶ。
+もともとは [yancya/penlight](https://github.com/yancya/penlight)（penlight.yancya.dev）と同じ静的アセットのみの構成で、言語の振り分けのために Worker スクリプトを足した。package.json は置かず、wrangler は npx で呼ぶ。
+
+## テスト
+
+```sh
+node --test
+```
 
 ## ローカル確認
 
 ```sh
-ruby -run -e httpd docs -p 8080
+npx wrangler dev
 ```
+
+`/` の振り分けまで確認できる。ページの見た目だけなら `ruby -run -e httpd docs -p 8080` で `/ja/` `/en/` を開けばよい。
 
 ## デプロイ
 
