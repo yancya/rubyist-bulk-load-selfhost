@@ -8,6 +8,7 @@ https://rubyist-bulk-load-selfhost.yancya.dev のソースコード。
 
 - `docs/` … 配信される静的ファイル一式
   - `ja/index.html` / `en/index.html` … 告知ページ本文（日本語／英語）。内容を変えるときは両方そろえる
+  - `images/hero.svg` … ヒーロー用オリジナルイラスト（日本語／英語ページ共通、文字なし）
   - `main.css` … スタイル（ライト／ダークモード対応）
   - `lang-switch.js` … 言語切り替えリンクを押したとき Cookie `lang` に覚えさせる
 - `src/index.js` … `/`（と `/index.html`）へのアクセスだけを受ける Worker。クエリ文字列は引き継ぐ。Cookie `lang` → `Accept-Language` の順で言語を決めて `/ja/` か `/en/` へ 302 する（`Accept-Language` が無ければ日本語、対応言語が無ければ英語）
